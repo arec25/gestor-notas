@@ -1,0 +1,11 @@
+# Ajuste que usa Jenkins al desplegar (se combina con docker-compose.yml).
+# Dentro de Jenkins, la ruta ./datos apunta a una carpeta del contenedor de Jenkins
+# que el Docker del equipo no conoce. Por eso, en el despliegue automático,
+# la base SQLite se guarda en un volumen con nombre.
+services:
+  gestor-notas:
+    volumes:
+      - gestor_notas_datos:/app/datos
+
+volumes:
+  gestor_notas_datos:
