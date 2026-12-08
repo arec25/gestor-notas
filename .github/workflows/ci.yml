@@ -1,0 +1,33 @@
+# Integración continua de gestor-notas en GitHub Actions
+# (alternativa a CodeShip, descontinuado por CloudBees en enero de 2026).
+name: CI gestor-notas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  construir-y-probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen Docker
+        run: docker build -t gestor-notas:2.0 .
+
+      - name: Ejecutar las pruebas dentro del contenedor
+        run: docker run --rm gestor-notas:2.0 python -m unittest discover -s tests -t . -v
+
+      - name: Levantar la aplicación
+        run: docker run -d --name gestor-notas -p 5000:5000 -e GESTOR_DB_PATH=/app/datos/gestor_notas.db gestor-notas:2.0
+
+      - name: Verificar que /api/health responde
+        run: curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-connrefused http://localhost:5000/api/health
+
+      - name: Mostrar el registro si algo falla
+        if: failure()
+        run: docker logs gestor-notas || true

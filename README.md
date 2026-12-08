@@ -30,7 +30,10 @@ gestor-notas/
 ├── Dockerfile              # Imagen de la aplicación
 ├── docker-compose.yml      # Despliegue de la aplicación (puerto 5000)
 ├── docker-compose.ci.yml   # Ajuste de volumen para el despliegue desde Jenkins
-├── Jenkinsfile             # Pipeline de integración continua
+├── Jenkinsfile             # Pipeline de integración continua (Jenkins)
+├── .travis.yml             # Integración continua en Travis CI
+├── .github/workflows/ci.yml # Integración continua en GitHub Actions
+├── CHANGELOG.md            # Historial de cambios
 ├── frontend/
 │   ├── index.html
 │   ├── styles.css
@@ -140,3 +143,15 @@ docker run --rm -v jenkins_jenkins_home:/datos -v "$(pwd)":/respaldo alpine tar 
 | `port is already allocated` (5000 u 8081) | Detener el contenedor que usa ese puerto o cambiar el puerto publicado. |
 | `container name "/gestor-notas" is already in use` | La etapa Deploy ya lo elimina; si persiste: `docker rm -f gestor-notas`. |
 | Verify falla por tiempo | Revisar `docker logs gestor-notas`. |
+
+## Integración continua con Travis CI (Entrega 3)
+
+El archivo `.travis.yml` se ejecuta en cada push a la rama `main`: instala Flask con `requirements.txt` y ejecuta las pruebas unitarias con Python 3.12.
+
+## Integración continua con GitHub Actions (Entrega 3)
+
+CloudBees descontinuó CodeShip en enero de 2026, por lo que se usa GitHub Actions como alternativa. El workflow `.github/workflows/ci.yml` se ejecuta en cada push y pull request a `main`, y también a mano desde la pestaña Actions:
+
+1. Construye la imagen `gestor-notas:2.0`.
+2. Ejecuta las pruebas dentro del contenedor.
+3. Levanta la aplicación y comprueba que `/api/health` responde.

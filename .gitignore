@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Historial local de VS Code (extensión Local History)
+.history/
