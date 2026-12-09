@@ -155,3 +155,9 @@ CloudBees descontinuó CodeShip en enero de 2026, por lo que se usa GitHub Actio
 1. Construye la imagen `gestor-notas:2.0`.
 2. Ejecuta las pruebas dentro del contenedor.
 3. Levanta la aplicación y comprueba que `/api/health` responde.
+
+## Verificación de integración conjunta (Entrega 3)
+
+Se realiza una prueba de integración continua para comprobar la activación automática de Jenkins, Travis CI y GitHub Actions a partir de un mismo commit en la rama main del repositorio.
+
+La prueba se realiza mediante un cambio controlado en la documentación, sin modificar la lógica funcional de la aplicación.
